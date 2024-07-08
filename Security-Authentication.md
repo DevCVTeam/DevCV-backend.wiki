@@ -20,7 +20,7 @@
 
 문제가 User Class에서 일어났으니, 해당 부분을 중단점을 찍어 디버깅해보았다.
 
-Authentication 이 진행될 때, User Class에 들어가는 Name 부분 값을 확인해보니, memberId가 아니라 email이 들어갔었다..
+Authentication 이 진행될 때, User Class에 들어가는 username 부분 값을 확인해보니, memberId가 아니라 email이 들어갔었다..
 
 처음에는, memberId로 Authentication을 구현하려하였지만, 인증 후 인증이 필요한 API 호출에서 로그인한 회원의 정보를 쓰는 경우가 많을거 같아 CustomUserDetails Class로 만들어 사용해야할 필요성을 느꼈다..!
 
