@@ -28,4 +28,4 @@ Authentication 이 진행될 때, User Class에 들어가는 Name 부분이 memb
 ### 📝 CustomUserDetails 작성.
 
 다른 클래스에서도 인증된 사용자에 대한 email, memberId, role, 정보가 필요하기 때문에, CustomUser를 만들어 사용하였다.
-아래는 해당 CustomUser 클래스입니다.
+아래는 해당 CustomUser 클래스이다..
