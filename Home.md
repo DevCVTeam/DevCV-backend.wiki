@@ -1,1 +1,2 @@
-Welcome to the DevCV-backend wiki!
+## 🚨 TroubleShooting and common solutions
+- Security Authentication
