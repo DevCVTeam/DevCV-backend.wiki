@@ -7,7 +7,7 @@
 
 `회원로그인 → AuthService → UserDetailsService → JwtFilter Authorization → AccessToken, RefreshToken 응답`
 
-과정을 거쳐 Authentication/Authorization 과정이 이루어지는데 UserDetailsService에서 어찌된 이유인지 **NumberFormatException**이 발생하였다.
+과정을 거쳐 Authentication/Authorization 과정이 이루어지는데 UserDetailsService에서 무슨 이유인지 **NumberFormatException**이 발생하였다.
 
 
 ## 🛠️ 문제 해결시도
@@ -22,13 +22,13 @@
 
 Authentication 이 진행될 때, User Class에 들어가는 Name 부분 값을 확인해보니, memberId가 아니라 email이 들어갔었다..
 
-처음에는, Security User Class에서 Member에 대한 객체를 주입시켜주면 자동으로 해주지 않을까 생각하여 시도하였던것인데, 인증에 필요한 정보들은 Custom Class로 만들어 사용해야할 필요성을 느꼈다..!
+처음에는, memberId로 Authentication을 구현하려하였지만, 인증 후 인증이 필요한 API 호출에서 로그인한 회원의 정보를 쓰는 경우가 많을거 같아 CustomUserDetails Class로 만들어 사용해야할 필요성을 느꼈다..!
 
 ## ✅ 해결 방법
 
 ### 📝 CustomUserDetails 작성.
 
-다른 클래스에서도 인증된 사용자에 대한 email, memberId, role, 정보가 필요하기 때문에, CustomUser를 만들어 사용하였다.
+다른 클래스에서도 인증된 사용자에 대한 email, memberId, role, social 정보가 필요하기 때문에, CustomUser를 만들어 사용하였다.
 아래는 해당 CustomUser 클래스이다..
 
 🛠️ User를 상속받는 MemberDetails
